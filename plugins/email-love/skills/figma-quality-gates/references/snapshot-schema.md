@@ -137,7 +137,7 @@ and in email pixels.
 - `exporter.desktop` and `exporter.mobile`: `pass`, `fail`, or `deferred`.
 
 A proof batch has at most four modules. A `complete` claim requires desktop and mobile
-`pass`. A normal batch cannot validate until the proof batch is accepted.
+`pass`.
 
 ## Module fields
 
@@ -148,13 +148,11 @@ A proof batch has at most four modules. A `complete` claim requires desktop and 
   auto-layout axes, one `{"node", "reason"}` object each; the only allowed reason today is
   `top-aligned-multi-column`. `unequalAxisCount` may not exceed the number of valid
   exceptions.
-- `census` is the independently measured node census: how many meaningful images, groups,
-  and properties the module's node tree actually contains. Each inventory array must match
-  its census count, so an empty array cannot conceal real content. The `images`, `groups`,
-  and `properties` arrays are REQUIRED even when audited empty; omitting one is absent
-  evidence and fails validation. A measurement recorded as anything other than a finite
-  number (an "unknown" string, null, a negative) also fails; the review never substitutes
-  zero.
+- `census` is the independently measured count of meaningful images, groups, and properties
+  in the module's node tree. Each inventory array must match its census count. The `images`,
+  `groups`, and `properties` arrays are REQUIRED even when audited empty; omitting one fails
+  validation. A measurement that is not a finite number (an "unknown" string, null, a
+  negative) also fails; the review never substitutes zero.
 - `images` contains one record per meaningful image, icon, or social mark.
 - `groups` contains every `mj-group` that must remain side by side on mobile.
   A fixed bordered group whose columns deliberately sum short of the outer width declares
@@ -162,6 +160,5 @@ A proof batch has at most four modules. A `complete` claim requires desktop and 
 - `properties` contains every component property, including fixed TEXT and zero BOOLEAN cases.
 
 `longestUnbreakablePx` must be measured against the exported font stack, not the Figma canvas
-font. `naturalWidth` is the minimum rendered width an image needs to remain unshrunk; it is
-not automatically the source file's pixel width when a 2x asset is intentionally displayed
-at half size.
+font. `naturalWidth` is the minimum rendered width an image needs to remain unshrunk, not
+automatically the source file's pixel width when a 2x asset is displayed at half size.

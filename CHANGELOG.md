@@ -3,6 +3,22 @@
 User-visible changes to the Email Love Claude skills, newest first, by skill. Versions are
 independent per skill. Every release attaches all five `.skill` bundles.
 
+## Repo: Email Love plugin 1.10.4 (2026-12-21)
+
+The Claude directory refused 1.10.3 because the plugin held 620 KiB of text and accepts at most
+500 KiB from organizations that are not Verified. The plugin now holds 495 KiB. No rule, key,
+value, code block, table row or section was removed, and no section was renamed or reordered.
+
+- What was cut: accounts of earlier builds and their measurements, reasons longer than a clause,
+  and rules that were stated more than once in the same file.
+- eds-converter 1.49.4: SKILL.md 153 KiB to 115 KiB, render-spec.md 136 KiB to 102 KiB, and small
+  cuts to documentation.md, structure.md and doc-kit.md. The doc kit code is unchanged.
+- migration-audit 1.25.3: SKILL.md 124 KiB to 92 KiB. All twelve source adapters keep every step.
+- figma-builder 2.13.4: SKILL.md 65 KiB to 49 KiB.
+- template-repair 1.3.2 and figma-quality-gates 1.2.1: small wording cuts.
+- `scripts/validate_repo.py` now fails when the plugin's text passes 498 KiB, so adding text to a
+  skill means cutting as much somewhere else.
+
 ## Repo: Email Love plugin 1.10.3 (2026-11-23)
 
 The Claude directory refused 1.10.2 for Email Love's own promotion in results. The skills no

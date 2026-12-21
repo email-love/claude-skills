@@ -1,6 +1,6 @@
 # Diagnostic workflow
 
-Use this order so the visible symptom does not dictate an unmeasured structural change.
+Follow this order so the visible symptom does not dictate an unmeasured structural change.
 
 ## 1. Establish the evidence surface
 
@@ -22,8 +22,8 @@ Set two authorities before inspecting toward a repair:
 - **Structural authority:** supplied or production HTML for the structure it contains; otherwise
   the source component and the packaged render contract.
 - **Visual authority:** the user-approved original comp, migration audit, or desktop and mobile
-  source references. A screenshot submitted to report a defect is symptom evidence unless the user
-  says it is the target design.
+  source references, not a screenshot submitted to report a defect unless the user says it is
+  the target design.
 
 Record conflicts between authorities instead of resolving them from the current broken canvas. Do
 not write until the intended width, inset, radius, responsive composition, and affected node
@@ -39,8 +39,7 @@ copy to the proof instance and then to the source component before editing anyth
 - **Library instance:** target is an INSTANCE whose main component carries valid Email Love tags.
 - **Not Email Love:** no valid root or wrapper evidence. Route out of this skill.
 
-Do not add a `mainFrame` marker to a reusable module or an `mj-wrapper` tag to an email root. That
-changes the product shape rather than repairing it.
+Do not add a `mainFrame` marker to a reusable module or an `mj-wrapper` tag to an email root.
 
 ## 3. Walk from the root to the symptom
 
@@ -55,8 +54,8 @@ Record the full ancestor chain and check:
 - mobile shared-plugin-data keys;
 - href, alt text, raw token, and component-property bindings where relevant.
 
-An unrecognized helper frame higher in the chain can flatten every correctly tagged leaf beneath
-it. Always inspect ancestors before changing the leaf.
+Always inspect ancestors before changing the leaf: an unrecognized helper frame higher in the
+chain can flatten every correctly tagged leaf beneath it.
 
 ## 4. Compare against a known-good peer
 
@@ -96,11 +95,11 @@ Keep observations, derivations, and inferences separate. An observed value names
 node id; a derived value shows its inputs and calculation; an inference stays labeled until a
 render proves it. Do not promote a plausible recommendation, a peer pattern, or a measurement of
 the current broken state to a fact. Do not write while `Unknown or pending` contains anything that
-can change the proposed node, geometry, or responsive behavior. If the proposed change has no
-measurable expected result, it is not ready to apply.
+can change the proposed node, geometry, or responsive behavior. A proposed change with no
+measurable expected result is not ready to apply.
 
 Include only the fields that can affect this repair: a link or marker fix carries no geometry
-lines, and geometry lines appear only when geometry is what changes.
+lines.
 
 ## 6. Preserve repair integrity
 
