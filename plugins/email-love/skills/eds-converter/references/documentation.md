@@ -1,12 +1,11 @@
 # Documentation pages: the visual spec
 
 SKILL.md says what each scaffolding page has to contain. This file says what every page looks
-like, so two customers' libraries look like the same product. Read it before building
-foundations, and again before documenting a batch.
+like. Read it before building foundations, and again before documenting a batch.
 
-**Don't design these pages from scratch on each run.** Build them with `references/doc-kit.md`,
-which already implements every measurement below. Paste the kit into a `use_figma` call and end
-the call with exactly one builder:
+**Don't design these pages from scratch.** Build them with `references/doc-kit.md`, which
+implements every measurement below. Paste the kit into a `use_figma` call and end the call with
+exactly one builder:
 
 | Builder | Builds |
 | --- | --- |
@@ -15,19 +14,17 @@ the call with exactly one builder:
 | `buildModulePage({...})` | One component category page |
 | `buildCampaignsPage({...})` | Campaigns |
 
-You supply the content for each page. The kit handles layout, type and color. Set `DOC.family`
-at the top of the kit to the library's body family before the first call. One page per call: the
-kit switches page once, and a call that builds two pages is the one that times out halfway.
+You supply the content. The kit handles layout, type and color. Set `DOC.family` at the top of
+the kit to the library's body family before the first call. One page per call: the kit switches
+page once, and a call that builds two pages times out halfway.
 
 Every builder returns `missingTokens` and `strays`. `missingTokens` must come back empty (section
 1, Color). `strays` lists top-level nodes on the page that the kit didn't make and that aren't
-components. The kit never deletes them: read the list, and either move each one to where it
-belongs or tell the user it's there.
+components. The kit never deletes them: move each one to where it belongs or tell the user it's
+there.
 
-This spec was taken from the Prada build (October 2026, file `jKarPVviJ89oyZhbeE75G5`). Its
-Getting Started, Foundations, Type, Buttons, category and Campaigns pages are the reference for
-"done". The Cover follows the Email Love covers on the Prada and Ultimate Email Design System
-files. Every builder was run end to end against a seeded test file before this version shipped.
+The reference for "done" is the Prada build (October 2026, file `jKarPVviJ89oyZhbeE75G5`). The
+Cover follows the Email Love covers on the Prada and Ultimate Email Design System files.
 
 ## 1. The visual system
 
@@ -42,19 +39,17 @@ files. Every builder was run end to end against a seeded test file before this v
 | Component category page | 120 + 600 card + 96 + stage + 120 | 120 top | Absolute: spec card at x 120, main component at x 856 on a grey stage that starts at x 816 |
 | Campaigns page | grows to fit every root | 120 | Guide column at x 120 (600 wide), each root on a stage starting at x 816 and then 840 apart |
 
-Every board is a white frame bound to `color/bg/content`, set on a light grey page canvas
-(`#F5F5F5`, which the kit sets because page backgrounds can't bind variables). **Keep
-`clipsContent` off** on every board and row, and keep the board height on hug where it can be. A
-fixed-height doc frame clips text without warning. The Cover is the one exception: it clips, so
-the glows and the email preview stop at its edge.
+Every board is a white frame bound to `color/bg/content`, on a light grey page canvas
+(`#F5F5F5`). **Keep `clipsContent` off** on every board and row, and keep the board height on hug
+where it can be: a fixed-height doc frame clips text without warning. The Cover is the one
+exception: it clips, so the glows and the email preview stop at its edge.
 
 ### Type
 
-Doc pages are set in the library's own body family, Regular and Bold only, so the file reads as
-the brand. That's Arimo for an Arial brand and the webfont for a webfont brand. It's never Inter
-by default. Line heights are percent. The one exception is the Cover headline and the Email Love
-mark, which are set in League Spartan Bold (the Email Love display face) when the workspace has
-it, and in the body family when it doesn't.
+Doc pages are set in the library's own body family, Regular and Bold only: Arimo for an Arial
+brand, the webfont for a webfont brand, never Inter by default. Line heights are percent. The one
+exception is the Cover headline and the Email Love mark, set in League Spartan Bold when the
+workspace has it and in the body family when it doesn't.
 
 | Role | Size | Weight | Line height | Tracking | Color | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,8 +70,8 @@ it, and in the body family when it doesn't.
 
 ### Color
 
-Doc pages use the library's own semantic variables, so the docs change when the brand
-changes. Seven roles:
+Doc pages use the library's own semantic variables, so the docs change with the brand. Seven
+roles:
 
 | Role | Variable | Used for |
 | --- | --- | --- |
@@ -91,13 +86,13 @@ changes. Seven roles:
 **If the brand palette has no light neutral for `line`, add one during foundations:** a
 `grey/200` primitive (or the brand's nearest equivalent) plus a `color/border/hairline` semantic.
 Record it in the report as a documentation token. Every hex on these pages must have a variable
-behind it, and that includes the hairlines. The kit returns `missingTokens`. Anything listed
-there is a fail, so create the variable and rebuild the page.
+behind it, hairlines included. Anything in `missingTokens` is a fail: create the variable and
+rebuild the page.
 
-Three things on the doc pages carry fixed colors on purpose, and only these three:
+Only three things carry fixed colors:
 
-- **The Cover glows and heart.** Email Love blue `#2BA3D6` and red `#EB3656`. They're the Email
-  Love frame around the customer's brand, not part of it, so they don't move with the brand.
+- **The Cover glows and heart.** Email Love blue `#2BA3D6` and red `#EB3656`. They don't move
+  with the brand.
 - **The dark mode mock on Foundations.** It draws the root's theme values, which live in plugin
   data on the Campaigns root, not in variables.
 - **The page canvas.** `#F5F5F5`, because Figma page backgrounds can't bind a variable.
@@ -129,32 +124,30 @@ Each block takes the section's content column as its first argument: inside a se
 `build: (c, K) => ...`, call `K.table(c, ...)`. `specimens` and `specimen` are async, so return
 or await them.
 
-Don't add new block types for a single page. If something doesn't fit a block, it probably
-belongs in a table or a panel.
+Don't add new block types for a single page. If something doesn't fit a block, put it in a table
+or a panel.
 
 ## 2. Page blueprints
 
-Use these section lists as the default. A section can be dropped only when it would be empty
-for this customer (no dark mode keys, say), and the report has to say which one and why.
+Use these section lists as the default. Drop a section only when it would be empty for this
+customer (no dark mode keys, say), and say which one and why in the report.
 
 ### Cover
 
-Built with `buildCover`. It matches the Email Love covers on the Prada and Ultimate Email Design
-System files: a 1280 x 720 frame (the size Figma shows as the file thumbnail) filled with
-`color/bg/brand`, a blurred blue glow top left and a red one bottom right, and on the left the
-Email Love heart and wordmark, then the title `<Brand>` over `Email Design System`, then the
-metadata line the contract requires (`v1.0   ·   600px email   ·   October 2026`), then one
-status line (`24 modules, 18 verified on desktop and mobile`). On the right sits the Campaigns
-root, rendered as an image 400 wide with an 8px radius and a soft shadow, running off the bottom
-edge.
+Built with `buildCover` to the Cover row in section 1 (1280 x 720 is the size Figma shows as the
+file thumbnail). On the left: the Email Love heart and wordmark, the title `<Brand>` over
+`Email Design System`, the metadata line the contract requires
+(`v1.0   ·   600px email   ·   October 2026`), then one status line
+(`24 modules, 18 verified on desktop and mobile`). On the right: the Campaigns root, rendered as
+an image 400 wide with an 8px radius and a soft shadow, running off the bottom edge.
 
 ```js
 return await buildCover({ pageId, brand: 'Prada', meta: 'v1.0   ·   600px email   ·   October 2026',
   note: '6 modules, 6 verified on desktop and mobile', rootId: '<Campaigns root id>' });
 ```
 
-Build it once at foundations without `rootId` (the root is still empty), then again after batch 1
-with it, and again after every batch so the status line stays true. Don't add art, ESP logos or
+Build it at foundations without `rootId` (the root is still empty), again after batch 1 with it,
+and again after every batch so the status line stays true. Don't add art, ESP logos or
 photography of your own: the rendered email is the picture. If the customer later replaces the
 cover with their own artwork, leave it in place, don't rebuild it, and keep the metadata facts
 somewhere on the page.
@@ -170,7 +163,7 @@ somewhere on the page.
 | 1.5 | What is on each page | `table`: page name, what it holds |
 | 1.6 | Before you send | `checklist`: subject and preheader set, alt text on every image, real links, unsubscribe pointing at the placeholder the ESP swaps, preview at desktop and mobile, dark mode readable |
 | 1.7 | When something looks wrong | `table`: symptom, fix. At least: exports as a flat image (detached or renamed, drag in a fresh instance), copy didn't change (edited on a detached copy), text cramped on phones (instance was resized), photo stretched (resize the image rectangle, not the fill), and still stuck (hello@emaillove.com) |
-| 1.8 | Decisions log | `table`: decision, why, status. Every standardisation and concession the audit and batches recorded, with who approved it, so nobody "fixes" the library back toward the source later |
+| 1.8 | Decisions log | `table`: decision, why, status. Every standardisation and concession the audit and batches recorded, with who approved it |
 
 ### Foundations (eyebrow `02   ·   Foundations`)
 
@@ -196,8 +189,8 @@ somewhere on the page.
 
 The left 1440 board uses the scaffolding layout. Pass `stage` to `buildScaffoldPage` and the main
 components move onto a stage frame at x 1520 (744 wide, bound to `sub`), centered, each with its
-name as a caption above it. Set `backdrop: true` on an inverse button and it sits on a brand-fill
-band so you can see it. The components stay direct children of the page.
+name as a caption above it. Set `backdrop: true` on an inverse button to put it on a brand-fill
+band. The components stay direct children of the page.
 
 ```js
 stage: { items: [{ id: '<Button/Primary id>' }, { id: '<Button/Inverse id>', backdrop: true },
@@ -231,10 +224,10 @@ Each module gets a spec card (600 wide) with these parts in this order:
 6. `Source`: which send and node it came from, plus any standardisation applied.
 
 The main component stays a direct child of the page, on a grey stage 40px larger than it on
-every side (the stage starts at x 816, so the component sits at x 856). Under the stage goes a
-caption: `600 x 128   ·   Main component, instance this`. Leave 120 between rows. Pass every
-module on the page in inventory order, not only the new ones; a rebuild replaces the board and
-leaves the components where it puts them.
+every side (stage at x 816, component at x 856). Under the stage goes a caption:
+`600 x 128   ·   Main component, instance this`. Leave 120 between rows. Pass every module on the
+page in inventory order, not only the new ones: a rebuild replaces the board and leaves the
+components where it puts them.
 
 ```js
 return await buildModulePage({ pageId, category: 'Heroes', number: '05',
@@ -244,23 +237,21 @@ return await buildModulePage({ pageId, category: 'Heroes', number: '05',
     source: 'Eyewear Collection FW26, node 2:7.', status: 'Verified  ·  desktop + mobile' }] });
 ```
 
-**The badge tells the reader what state the module is in, so it has to be accurate.** Use one of
-three values:
+**The badge must be accurate.** Use one of three values:
 
 - `Verified  ·  desktop + mobile`: every acceptance matrix row is `pass`.
 - `Built  ·  export deferred`: one or more rows are `deferred`.
 - `Awaiting review`: an open concession or question applies to this module.
 
-The kit defaults to `Awaiting review` when `status` is left out, so a forgotten status never
-claims more than the report does.
+The kit defaults to `Awaiting review` when `status` is left out.
 
 ### Campaigns (eyebrow `06   ·   Templates`)
 
-The guide column at x 120 (600 wide) holds a `Template` label with an `Export verified` badge
-once the sends have passed. Below that come a title naming the sends, one sentence on what they
-are, `steps` for starting a new send, a `table` of the settings on the root (light background,
-dark page, dark content, dark text and links, dark button, fallback font, and subject and
-preheader per root), and a closing note that a send must start from a root to keep its settings.
+The guide column holds a `Template` label with an `Export verified` badge once the sends have
+passed, then a title naming the sends, one sentence on what they are, `steps` for starting a new
+send, a `table` of the settings on the root (light background, dark page, dark content, dark text
+and links, dark button, fallback font, and subject and preheader per root), and a closing note
+that a send must start from a root to keep its settings.
 Each root sits on its own stage with a caption: `<root name>   ·   600 x <height>   ·   Email
 root`. When a root is added, the board grows to fit it. Build it with `buildCampaignsPage`:
 
@@ -277,11 +268,10 @@ Leave `badge` null until the sends have passed the export check, then set it to
 ## 3. Writing rules
 
 - Use plain, matter-of-fact English. Sentence case everywhere except the uppercase labels.
-- A heading says what's in the section. It isn't a tagline.
+- A heading says what's in the section, not a tagline.
 - Every number is concrete and matches the file: `504px content width, 48px side margins`,
   never "generous margins".
-- Use the customer's own words for samples: their headlines, their button labels, their
-  footer copy.
+- Use the customer's own words for samples: their headlines, button labels and footer copy.
 - Never use em dashes. Use a comma, a colon or a new sentence.
 - Name decisions and who made them ("Legal raised from 10px to 12px, approved by the brand
   lead"), using the real name from the conversation.
@@ -296,12 +286,12 @@ Leave `badge` null until the sends have passed the export check, then set it to
 | A text block runs off the column | A TEXT node set to FILL keeps `WIDTH_AND_HEIGHT` | Set `textAutoResize = 'HEIGHT'` after FILL (`add(p, n, true)`) |
 | A button measures 56 when the spec says 54 | Strokes count in layout | Set `strokesIncludedInLayout = false` when you build a bordered button in Phase 2 |
 | Spacing rows come out 100px tall | `resize()` on a horizontal auto layout frame, then fixing the counter axis, pins the height | `fixedW` fixes the primary axis on a horizontal frame and the counter axis on a vertical one |
-| A stat value wraps to two lines | A long value ("24 / 40 / 48") in a quarter-width tile | `stats` measures every value and steps the whole row down together |
-| The cover title wraps to three lines | `Email Design System` at 76px is wider than the title block | `buildCover` measures it and steps it down to fit two lines |
+| A stat value wraps to two lines | A long value ("24 / 40 / 48") in a quarter-width tile | `stats` steps the whole row down together |
+| The cover title wraps to three lines | `Email Design System` at 76px is wider than the title block | `buildCover` steps it down to fit two lines |
 | The cover's email preview is blank | Instances only render once their main components' pages are loaded | `buildCover` loads every page before exporting the root |
 | Long tag names get truncated in the anatomy block | The label rows are horizontal | `anatomy` nests one box per layer, so each tag gets its own row |
-| White modules disappear on the white board | No contrast between the module and the board | Grey stage behind every module and root. The kit draws it on category pages, Campaigns and the Buttons stage |
-| Rebuilding a page duplicates it, or deletes something the customer made | The cleanup step was too broad or too narrow | Each builder removes only the board it made before (matched by name) and lists anything else in `strays`. It never deletes a node it didn't make |
+| White modules disappear on the white board | No contrast between the module and the board | The kit draws a grey stage behind every module and root on category pages, Campaigns and the Buttons stage |
+| Rebuilding a page duplicates it, or deletes something the customer made | The cleanup step was too broad or too narrow | Each builder removes only the board it made before (matched by name) and lists anything else in `strays` |
 | `appendChild(...)` returns undefined | The Plugin API's `appendChild` returns nothing | Use `add()`, which returns the child |
 | A hex on the page has no variable | The doc chrome used a raw color | The kit binds everything and reports `missingTokens` |
 

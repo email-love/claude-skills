@@ -14,8 +14,8 @@ Do not collapse these checks into one judgment. Report each state separately as 
 Evaluate desktop and mobile canvas fidelity independently. Desktop passes only when the repaired
 target matches the authoritative desktop intent and no unaffected desktop composition regressed.
 Mobile passes only when a mobile source or documented expected stack, order, visibility, inset,
-and surface perimeter exist and match; when no separate mobile source exists, record the mobile
-canvas comparison as `deferred` - never inferred from desktop - and rely on the production mobile
+and surface perimeter exist and match; with no separate mobile source, record the mobile canvas
+comparison as `deferred` - never inferred from desktop - and rely on the production mobile
 exporter gate. A repair that improves one viewport and regresses the other fails.
 
 Canvas passes only when the visible design matches intent. It says nothing about export validity.
@@ -37,8 +37,8 @@ Read the repaired tree back and confirm:
   record unless the user approved a property change;
 - no page, token, text style, or unrelated component changed.
 
-Structure passes only when the complete read-back is clean. A clean read-back still does not prove
-exporter behavior.
+Structure passes only when the complete read-back is clean. That still does not prove exporter
+behavior.
 
 ## Exporter state
 

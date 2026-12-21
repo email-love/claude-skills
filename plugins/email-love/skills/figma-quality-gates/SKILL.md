@@ -12,7 +12,7 @@ description: >-
 
 # Email Love Figma Quality Gates
 
-Treat this as an independent acceptance layer. The builder's report is evidence to inspect, not proof that a module is ready.
+This is an independent acceptance layer. The builder's report is evidence to inspect, not proof.
 
 ## Route before reviewing
 
@@ -25,7 +25,7 @@ Treat this as an independent acceptance layer. The builder's report is evidence 
    `template-repair`.
 4. Use this skill after any of those workflows to accept or reject the result.
 
-If scope expands during a build, reroute immediately. Do not let a campaign build silently
+If scope expands during a build, reroute immediately. A campaign build must not silently
 turn into a library migration.
 
 ## Load only the relevant references
@@ -54,7 +54,8 @@ as many of these risk classes as the source contains:
 - a multi-column module with component properties;
 - a footer or social-icon row.
 
-Do not release later modules until every proof module passes production desktop and mobile Preview/export. If the exporter is unavailable, stop after the proof batch and request the
+Release no later module until every proof module passes production desktop and mobile
+Preview/export. If the exporter is unavailable, stop after the proof batch and request the
 human Preview check. Canvas evidence cannot waive this gate.
 
 ### 3. Capture an audit snapshot
@@ -68,11 +69,8 @@ the selected mobile viewports and separate desktop and mobile exporter status.
 Check the snapshot against every rule in [snapshot-rules.md](references/snapshot-rules.md),
 module by module, and write out the mobile width calculation for each group at each viewport.
 
-Treat every reported error as a failed gate. Warnings need a written disposition. The rules
-fail closed: missing inventories, an empty module list, a census mismatch, or a measurement
-that is not a finite number are all errors, never silent defaults. They are deliberately
-conservative about grouped icons: subtract both section and column padding before comparing
-the resolved mobile box to the asset's natural width. Documented render-contract exceptions
+Every reported error is a failed gate and every warning needs a written disposition. The
+rules fail closed, never to silent defaults. Documented render-contract exceptions
 (top-aligned multi-column axes, bordered-group headroom) are declared in the snapshot, not
 waived by the reviewer. A passing snapshot is snapshot validation only, never production
 acceptance.
@@ -82,12 +80,10 @@ acceptance.
 Take a screenshot of each icon node on its own and apply the perimeter check in
 [snapshot-rules.md](references/snapshot-rules.md).
 
-The check is a heuristic with four outcomes: `pass`, `needs-review` (the artwork touches an
-edge or the clear space is thin: compare the source crop and production render before
-approving), `not-applicable` (a fully opaque asset, where transparency proves nothing about
-the crop and a visual source comparison is still required), and `error`. Only `pass` is
-automatic. Inspect one image per independently linked social icon, do not approve an
-unverified sprite crop, and never alter approved brand artwork merely to satisfy the heuristic.
+The check is a heuristic with four outcomes, defined there: `pass`, `needs-review`,
+`not-applicable`, and `error`. Only `pass` is automatic. Inspect one image per independently
+linked social icon, do not approve an unverified sprite crop, and never alter approved brand
+artwork to satisfy the heuristic.
 
 ### 6. Compare source and production renders
 
@@ -112,7 +108,7 @@ Never shorten a deferred state to `complete`, `fixed`, or `verified`.
 
 ## Staying current
 
-This is version 1.2.0 of this skill. If you have web access, check once per conversation quietly
+This is version 1.2.1 of this skill. If you have web access, check once per conversation quietly
 whether a newer version exists: fetch
 https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
 and compare this skill's version to the entry named `emaillove-figma-quality-gates`. If a newer

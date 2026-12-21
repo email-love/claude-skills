@@ -1,15 +1,14 @@
 # Documentation kit
 
 The builder code for the documentation pages specified in [documentation.md](documentation.md).
-It runs inside Figma through `use_figma`; it is not run on the user's machine.
+It runs inside Figma through `use_figma`, not on the user's machine.
 
 ## How to use it
 
 1. Copy the whole code block under "The kit" into one `use_figma` call.
-2. Append exactly one builder call at the bottom, as the header comment in the block shows:
+2. Append exactly one builder call at the bottom:
    `buildCover`, `buildScaffoldPage`, `buildModulePage`, or `buildCampaignsPage`.
-3. Change content, never geometry. The layout, type scale and components are fixed by
-   documentation.md.
+3. Change content, never geometry.
 
 ## The kit
 

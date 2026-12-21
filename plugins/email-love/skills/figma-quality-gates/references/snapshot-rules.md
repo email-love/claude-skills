@@ -18,12 +18,10 @@ sample. Report each failure as `CODE at location: what was found`.
 
 - **Fail closed.** A measurement that is missing, not a number, not finite, or negative is an
   error (`UNKNOWN_MEASUREMENT` or `MEASUREMENT_NEGATIVE`). Never treat it as zero.
-- **Errors fail the gate.** Every error is a failed gate. Every warning needs a written
-  disposition.
-- **Show the arithmetic.** For each group, write out the mobile width calculation per viewport
-  so a reviewer can check it.
-- **This is snapshot validation only.** A clean snapshot is never production acceptance, which
-  still requires the recorded desktop and mobile render evidence.
+- **Errors fail the gate.** Every warning needs a written disposition.
+- **Show the arithmetic.** For each group, write out the mobile width calculation per viewport.
+- **This is snapshot validation only.** Production acceptance still requires the recorded
+  desktop and mobile render evidence.
 
 ## Batch rules
 
@@ -115,14 +113,12 @@ resolved       = column width / group width * mobile content
 inner          = resolved - column paddingLeft - column paddingRight
 ```
 
-`inner` must be at least the column's required width, with a tolerance of 0.01. The check is
-deliberately conservative about grouped icons: it subtracts both section and column padding
-before comparing the resolved mobile box to the asset's natural width.
+`inner` must be at least the column's required width, with a tolerance of 0.01.
 
-Worked example: a 520-wide group with section padding 40 and 40, at a 320 viewport. The mobile
-content is 240. A 96-wide icon column with padding 0 and 10 resolves to 96 / 520 * 240 = 44.31,
-so its inner width is 34.31, which clears a 32 natural width. The 424-wide text column with
-padding 16 and 0 resolves to 195.69, inner 179.69, which clears a 90 unbreakable width.
+Worked example: a 520-wide group with section padding 40 and 40 at a 320 viewport has mobile
+content 240. A 96-wide icon column with padding 0 and 10 resolves to 96 / 520 * 240 = 44.31,
+inner 34.31, which clears a 32 natural width. The 424-wide text column with padding 16 and 0
+resolves to 195.69, inner 179.69, which clears a 90 unbreakable width.
 
 ## Property rules
 
@@ -145,9 +141,9 @@ For each entry in `properties`:
 Take a `get_screenshot` of each icon node on its own and look at its edges. Inspect one image
 per independently linked social icon. Give each exactly one outcome:
 
-- `pass`: the artwork sits on a transparent background with clear space on all four sides.
-  The clear space on each side should be at least 4% of the shorter edge, and never under one
-  pixel. On a 64 by 64 icon that is 3 pixels.
+- `pass`: the artwork sits on a transparent background with clear space on each of the four
+  sides of at least 4% of the shorter edge, and never under one pixel. On a 64 by 64 icon
+  that is 3 pixels.
 - `needs-review`: the artwork touches an edge, or the clear space is thinner than that. Compare
   the source crop and the production render before approving. A deliberately edge-reaching
   design may be dispositioned as a documented visual exception.
@@ -155,6 +151,6 @@ per independently linked social icon. Give each exactly one outcome:
   visual comparison against the source is still required.
 - `error`: the asset cannot be read or has no visible pixels.
 
-Only `pass` is automatic. Judging by eye is less exact than measuring pixels, so when the clear
-space is close to the threshold, record `needs-review`. Do not approve an unverified sprite
-crop, and never add transparent padding or alter approved brand artwork to satisfy this check.
+Only `pass` is automatic. When the clear space is close to the threshold, record
+`needs-review`. Do not approve an unverified sprite crop, and never add transparent padding
+or alter approved brand artwork to satisfy this check.

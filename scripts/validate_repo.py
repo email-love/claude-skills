@@ -212,6 +212,22 @@ def check_plugin_file_types():
             if handle.read(2) == b"#!":
                 fail(f"{rel}: starts with a shebang, which the Claude directory refuses")
 
+def check_plugin_text_size():
+    """The Claude directory refuses a plugin whose files other than images total more than
+    500 KiB, unless the organization is Verified. 1.10.3 was refused at 620 KiB. The budget here
+    is 498 KiB, so a release keeps a little room under the directory's limit. Adding text to a
+    skill means cutting as much somewhere else."""
+    images = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+    plugin_root = ROOT / "plugins" / "email-love"
+    total = sum(
+        f.stat().st_size for f in plugin_root.rglob("*")
+        if f.is_file() and f.name != ".DS_Store" and f.suffix.lower() not in images
+    )
+    budget = 498 * 1024
+    if total > budget:
+        fail(f"plugins/email-love holds {total / 1024:.1f} KiB of text; the budget is 498 KiB "
+             f"(the Claude directory refuses more than 500 KiB)")
+
 def check_shipped_text():
     for f in SHIPPED_TEXT:
         if not f.exists(): continue
@@ -303,6 +319,7 @@ def main():
             check_skill(shim, shim_versions[shim])
     check_shipped_text()
     check_plugin_file_types()
+    check_plugin_text_size()
     check_readme_codex()
     check_build_completeness()
 

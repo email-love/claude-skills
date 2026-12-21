@@ -6,33 +6,31 @@ description: Diagnose and repair an existing Email Love email template or reusab
 # Email Love Template Repair
 
 Repair the smallest proven defect in an existing Email Love template or module, preserve what
-already works, and verify the result through the production exporter before calling it fixed.
+already works, and verify through the production exporter before calling it fixed.
 
 ## Non-negotiable boundaries
 
 - Diagnose before writing. Reproduce the reported failure and identify the node, breakpoint,
   and mechanism.
-- Establish source fidelity before writing. Treat a failure screenshot as symptom evidence unless
-  the user explicitly identifies it as the intended design. Name the visual authority and the
+- Establish source fidelity before writing. A failure screenshot is symptom evidence unless the
+  user explicitly identifies it as the intended design. Name the visual authority and the
   structural authority separately. Never derive intended geometry from the broken canvas when an
   original comp, migration audit, supplied HTML, or approved source render exists.
-- Preserve the original. For a campaign template, repair a duplicate unless the user explicitly
-  authorizes editing the original. For a library module, ask whether to repair the source component
-  in place, which updates its instances, or create a replacement.
+- Preserve the original. Repair a campaign duplicate unless the user explicitly authorizes
+  editing the original, and settle a library module's scope with the user first (step 2).
 - Never detach an instance, rewrite design-system foundations, rename pages or tokens, or clear
   deliberate dark-mode overrides.
 - Never build unknown `mj-section`, `mj-column`, or leaf scaffolding from memory. Replace a broken
   component with an intact library instance, or reconstruct converter-built structure strictly from
   the Email Love render contract.
-- Never treat a clean plugin-data read-back or a good canvas screenshot as proof of a good email.
-  Desktop and mobile exporter renders are the arbiter.
+- A clean plugin-data read-back or a good canvas screenshot never proves a good email. Desktop
+  and mobile exporter renders are the arbiter.
 - Never say `fixed` when exporter verification is deferred. Say exactly what remains unverified.
 
 ## Route the request
 
 Classify the target by MEASURED evidence of Email Love provenance, not by intact markers alone.
-Missing or incorrect markers are themselves supported repair defects (see the symptom matrix),
-so a damaged template must not be bounced to Builder just because the damage reached its markers.
+Do not bounce a damaged template to Builder because the damage reached its markers.
 
 Intact provenance, route to repair directly:
 
@@ -44,8 +42,8 @@ Damaged provenance, still repair: when the root marker is missing, wrong, or mis
 surviving evidence before rerouting: `mj-*` tags or Email Love plugin data anywhere in the
 subtree, an ancestry of wrappers/sections/columns in the Email Love shape, the plugin's display
 names, a sibling or main component that carries the data, or the user stating it exported before.
-Any of those makes it a broken Email Love template with a marker defect; repair the marker per
-the symptom matrix.
+Any of those makes it a broken Email Love template with a marker defect, itself a supported
+repair; repair the marker per the symptom matrix.
 
 No provenance at all, reroute: a frame with zero Email Love tags anywhere, no tagged ancestry,
 and no history of exporting is an ordinary comp, however email-shaped it looks. Use
@@ -53,21 +51,19 @@ and no history of exporting is an ordinary comp, however email-shaped it looks. 
 library assessment, and `eds-converter` for an approved migration.
 
 Ambiguous provenance: ask the user one focused question (did this ever export through the Email
-Love plugin?) or run a focused read-only inspection before any mutation. Do not assume every
-email-shaped frame is an Email Love template, and do not mutate anything to settle the question.
+Love plugin?) or run a focused read-only inspection. Do not mutate anything to settle the question.
 
 ## Check the tools
 
 Before promising a repair, confirm the Figma tool catalog includes `use_figma`, `get_metadata`, and
-`get_screenshot`. If `use_figma` is absent, perform read-only diagnosis and give the user an exact
-handoff; do not promise a canvas fix.
+`get_screenshot`. If `use_figma` is absent, diagnose read-only and give the user an exact handoff;
+do not promise a canvas fix.
 
-Probe for `emaillove_export_figma` and `emaillove_preview_email` before deferring export checks.
-Use them when they are already connected. When they are absent, do not ask the user to connect
-anything: the export check runs in the Email Love plugin instead. Ask the user to select the
-email frame in Figma, open the Email Love plugin, and click Preview or Export, then share what
-they see. Do the same when `emaillove_export_figma` is connected but cannot read the file (a
-Figma API 403 or 404, "Token expired", or "File not accessible"): that tool reads Figma with
+Probe for `emaillove_export_figma` and `emaillove_preview_email` before deferring export checks,
+and use them when connected. When they are absent, do not ask the user to connect anything: ask
+them to select the email frame in Figma, open the Email Love plugin, click Preview or Export, and
+share what they see. Do the same when `emaillove_export_figma` is connected but cannot read the
+file (a Figma API 403 or 404, "Token expired", or "File not accessible"): it reads Figma with
 Email Love's own access, not the user's, so it cannot open most customer files. Do not
 troubleshoot that error with the user or ask them to reconnect. An unavailable exporter makes
 the exporter state `deferred`, not `pass`.
@@ -80,11 +76,10 @@ Read these three local references for every task:
 - [Symptom and cause matrix](references/symptom-cause-matrix.md)
 - [Repair verification and report](references/repair-verification.md)
 
-Before any structural repair, read the authoritative Email Love render sources. Look for them in
-this order and use the first that exists: the standalone bundle packages them locally, the
-installed plugin carries them in the EDS Converter skill, and the pinned remote is a last resort:
+Before any structural repair, read the authoritative Email Love render sources, using the first
+of these that exists:
 
-1. `references/render-spec.md` and `references/structure.md` (packaged in this skill's standalone bundle);
+1. `references/render-spec.md` and `references/structure.md` (this skill's standalone bundle);
 2. `../eds-converter/references/render-spec.md` and `../eds-converter/references/structure.md`
    (the installed email-love plugin);
 3. the copies in this repository's `eds-converter` skill on GitHub, pinned to this skill's release
@@ -106,26 +101,26 @@ Record the file, page, target node id, root shape, reported symptom, affected br
 client, and whether the issue appears on the canvas, in plugin Preview, in exported HTML, or only
 after ESP delivery. Save a before screenshot and exporter render when available.
 
-For HTML supplied by the user or exported by the plugin, treat the HTML as authoritative for the
-structure it contains. Inspect its desktop DOM and mobile media behavior separately. A screenshot
-does not overrule supplied HTML.
+Treat HTML supplied by the user or exported by the plugin as authoritative for the structure it
+contains, and inspect its desktop DOM and mobile media behavior separately. A screenshot does not
+overrule supplied HTML.
 
 ### 2. Protect the working state
 
-For a campaign, duplicate the whole email root and name the copy `Repair working copy - <name>`.
-Keep the original untouched. Record the new root id.
+For a campaign, duplicate the whole email root, name the copy `Repair working copy - <name>`,
+keep the original untouched, and record the new root id.
 
 For a module or main component, stop before the first write and settle impact with the user:
 repairing the source in place changes every instance; a replacement changes none until swapped.
 Never make that choice silently.
 
-Record node ids, component-property counts, property bindings, and the last verified state. This is
-the resumable record if the task is interrupted.
+Record node ids, component-property counts, property bindings, and the last verified state as
+the resumable record.
 
-Complete every pending read-only investigation that could change the target node, source authority,
-breakpoint intent, or repair dimensions before the first write. Parallel discovery does not permit
-early mutation: wait for those checks, or record why an unavailable check cannot change the repair.
-Then freeze a compact Repair Contract before writing:
+Before the first write, complete every pending read-only investigation that could change the
+target node, source authority, breakpoint intent, or repair dimensions. Parallel discovery does
+not permit early mutation: wait for those checks, or record why an unavailable check cannot
+change the repair. Then freeze a compact Repair Contract:
 
 ```text
 Repair Contract
@@ -144,11 +139,10 @@ Repair Contract
 Keep the record proportional to the repair: a link fix or root-marker fix needs no geometry
 fields; geometry and proof-instance mapping belong in the contract only when they can affect the
 mutation. One contract covers one scoped repair, and a user request that already clearly
-authorizes that exact repair is its authorization - do not ask again for what was asked for.
-New contradictory evidence invalidates the contract and stops further mutation until it is
-re-frozen. `property_patch` is the default class; `instance_replacement` and
-`section_reconstruction` are the two escalation classes and each requires its own contract naming
-what it may rebuild.
+authorizes that exact repair is its authorization - do not ask again. New contradictory evidence
+invalidates the contract and stops mutation until it is re-frozen. `property_patch` is the
+default class; `instance_replacement` and `section_reconstruction` are the two escalation
+classes, each under its own contract.
 
 ### 3. Form one measured hypothesis
 
@@ -163,26 +157,22 @@ the exact Email Love plugin control instead of repeating a write that cannot lan
 
 ### 4. Escalate instead of patching indefinitely
 
-If a rendered result disproves a change, revert that change on the working copy and do not repeat
-the same idea elsewhere. After two failed local patches on the same section, stop patching.
+If a rendered result disproves a change, revert it on the working copy and do not repeat the
+same idea elsewhere. After two failed local patches on the same section, stop patching.
 
 Escalate by re-freezing the contract under the next class: `instance_replacement` swaps the broken
 component for an intact library instance; `section_reconstruction` rebuilds only that section from
 the user's own source plus the converter and authoritative render rules. Both name exactly what
-they may rebuild and what they must preserve. Never flatten a section or rebuild it from memory to
-make the symptom disappear.
+they may rebuild and what they must preserve. Never flatten a section to make the symptom
+disappear.
 
 ### 5. Verify all three states
 
-Run the verification reference. Report five states, each on its own evidence:
-
-- `canvas desktop`: the Figma screenshot matches the authoritative desktop intent;
-- `canvas mobile`: compared only when a mobile source exists - otherwise `deferred`, never
-  inferred from desktop;
-- `structure`: the root, tags, geometry, bindings, and content checks pass;
-- `exporter desktop` and `exporter mobile`: the production renders pass, each verified
-  independently. An untested viewport is `deferred`, not `pass`, and success at one viewport
-  cannot compensate for failure at the other.
+Run the verification reference. Report five states, each on its own evidence: `canvas desktop`,
+`canvas mobile` (compared only when a mobile source exists - otherwise `deferred`, never
+inferred from desktop), `structure`, `exporter desktop`, and `exporter mobile`. An untested
+viewport is `deferred`, not `pass`, and success at one viewport cannot compensate for failure
+at the other.
 
 A repair is `fixed` only when every required state is `pass`.
 
@@ -208,7 +198,7 @@ states, any private-data or inbox-test handoff, and whether the original remaine
 
 ## Staying current
 
-This is version 1.3.1 of this skill. If you have web access, check once per conversation quietly
+This is version 1.3.2 of this skill. If you have web access, check once per conversation quietly
 whether a newer version exists: fetch
 https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
 and compare this skill's version to the entry named `emaillove-template-repair`. If a newer version
