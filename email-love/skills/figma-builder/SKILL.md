@@ -499,8 +499,7 @@ Then, either way:
   goes in through the Assets sidebar: pick the design system, open the section it belongs to
   (Header, Heroes, Single Column, Footer, and so on), select the `mj-wrapper` component on the
   canvas, click Upload, confirm. Several selected wrappers upload as a single batch. **That
-  Upload button does not appear on every plan** (`AssetsComponent.tsx` gates it on the
-  account's plan), so if the user does not see it, say so.
+  Upload button does not appear on every plan**, so if the user does not see it, say so.
 - Do not write `saveCategory` or `saveName` plugin data: the plugin reads neither.
 
 A whole legacy library is a migration, which this plugin does not cover. Say so instead of
@@ -646,9 +645,8 @@ edit through. Report it and leave the layer as you found it.
 `contentColor`, `textColor`, `linkColor`, `buttonContentColor`, `buttonTextColor` live in TWO
 places, private first as with links: the plugin's PRIVATE plugin data (what the Appearance tab
 shows) and the shared `emaillove` namespace (what you can write). The Figma MCP cannot reach the
-private copy, but the REST API can read it:
-`GET /v1/files/<key>/nodes?ids=<ids>&plugin_data=1387891288648822744,shared` (that number is the
-Email Love plugin id). Do that once for every master you instance, and act on what comes back:
+private copy, but Figma's REST API can: request the file's nodes by id, with `plugin_data` set to
+`1387891288648822744,shared` (that number is the Email Love plugin id). Do that once for every master you instance, and act on what comes back:
 
 - Private `contentColor` is `transparent` or empty: correct. Writing shared `transparent` on the
   master is harmless.
@@ -743,7 +741,7 @@ to update the plugin.
 
 Two reference files carry the ground truth this skill does not restate:
 
-- **`render-spec.md`**, the complete MJML JSON to Figma mapping: sizing (section 0), the two
+- **`render-spec.md`** and the topic files it lists, the complete MJML JSON to Figma mapping: sizing (section 0), the two
   root shapes (section 2: an EMAIL TEMPLATE, which this skill produces, versus a DESIGN-SYSTEM
   MODULE, which a saved block must be), every tag and attribute, the Two Column Swap (section
   3.4.1), layer naming (section 6), components and their properties (sections 7 and 8), and the
@@ -752,8 +750,9 @@ Two reference files carry the ground truth this skill does not restate:
   identified, the full node type list, the leaf pair rules, and every writable plugin data key.
 
 **Path B does not work without them.** Both are in this skill's folder:
-[render-spec.md](references/render-spec.md) and [structure.md](references/structure.md). If you
-cannot read them, say so and stop rather than transcribing from memory.
+[render-spec.md](references/render-spec.md) and [structure.md](references/structure.md). Read
+`render-spec.md` first, then every `render-spec-` file in its table; section numbers run across all
+of them. If you cannot read them, say so and stop rather than transcribing from memory.
 
 One framing note: the render spec was written for migrations (a read-only legacy source, a
 separate target file). Here the target is the user's build file and the read-only source is the

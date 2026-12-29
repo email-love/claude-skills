@@ -79,7 +79,7 @@ Read these three local references for every task:
 Before any structural repair, read the authoritative Email Love render sources, which sit with the
 `figma-builder` skill in this plugin:
 
-- `../figma-builder/references/render-spec.md`
+- `../figma-builder/references/render-spec.md`, then the files in its table that cover the symptom
 - `../figma-builder/references/structure.md`
 
 When the target is composed from design-system instances, also read `../figma-builder/SKILL.md`.
