@@ -885,10 +885,11 @@ The customer has emails as `.html` files, `.eml` files, PNG screenshots, or a mi
 Claude can read. **Requires Claude Code** (local file access). Not usable from Claude.ai.
 
 **Discover.** Ask for the folder path. Walk it once, non-recursive by default (recursive only if
-they say so), and list every candidate file:
+they say so), and list the files. The candidates are the HTML, EML, PNG, and JPEG files; ignore
+the rest:
 
 ```
-find <folder> -maxdepth 1 -type f \( -iname '*.html' -o -iname '*.htm' -o -iname '*.eml' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \)
+find <folder> -maxdepth 1 -type f
 ```
 
 Group the results by inferred template intent from the filename:
@@ -914,13 +915,15 @@ downloads dump.
 - **`.html`:** read the file and render it to PNG at the target email width with headless
   Chrome:
   ```
-  google-chrome --headless=new --screenshot=<out.png> --window-size=<width>,4000 --force-device-scale-factor=2 file://<absolute-path>
+  google-chrome --headless=new --screenshot --window-size=<width>,4000 --force-device-scale-factor=2 file://<absolute-path>
   ```
+  It saves a PNG in the current folder under the same name every time, so run it in a temporary
+  folder and rename each render after its template before the next.
   Trim trailing blank space before sending to the converter, or the worker invents spacers.
 - **`.eml`:** extract the `text/html` part with the customer's local Python (`email.parser`)
   and render as above. Fall back to the `text/plain` part only if HTML is absent, and tell the
   customer plain-text emails will not produce an interesting design system.
-- **`.png` / `.jpg`:** use directly. Do not upscale. If it is under email width, tell the
+- **PNG or JPEG screenshot:** use directly. Do not upscale. If it is under email width, tell the
   customer the render is limited by the source resolution.
 
 Send the PNG to the design-converter worker exactly as in Path B of the `figma-builder` skill
@@ -1257,7 +1260,7 @@ and Design Studio.
 
 ### Source: Google Drive
 
-The emails are files in a Google Drive folder (`.html`, `.eml`, `.png`, or `.jpg`). Requires
+The emails are files in a Google Drive folder (HTML, EML, PNG, or JPEG). Requires
 the Google Drive MCP connected to your session. Works from any Claude or Codex surface with MCP
 support (no local file access needed).
 
@@ -1307,7 +1310,7 @@ check the scope first.
 
 ### Source: SharePoint
 
-The emails are files in a SharePoint site folder (`.html`, `.eml`, `.png`, or `.jpg`). Requires
+The emails are files in a SharePoint site folder (HTML, EML, PNG, or JPEG). Requires
 a Microsoft Graph MCP connected to your session with permission to read the customer's
 SharePoint content.
 

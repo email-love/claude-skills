@@ -368,9 +368,10 @@ size looks wrong, suspect the factor, not the style: re-derive it, re-divide eve
 the check.
 
 Rendering, whichever HTML you start from: headless Chrome with
-`--headless=new --screenshot=<out.png> --window-size=<email width>,<tall enough for the whole
-email> --force-device-scale-factor=2`, then trim any trailing blank space before sending, or the
-worker invents spacers.
+`--headless=new --screenshot --window-size=<email width>,<tall enough for the whole email>
+--force-device-scale-factor=2`. It saves a PNG in the current folder under the same name every
+time, so run it in a temporary folder and rename each render before the next. Then trim any
+trailing blank space before sending, or the worker invents spacers.
 
 Never convert a competitor's email or an Email Love library preview: a clone stays a clone.
 
