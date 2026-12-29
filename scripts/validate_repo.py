@@ -26,7 +26,7 @@ def fail(msg): errors.append(msg)
 
 EM_DASH = "—"
 PUBLIC_CODEX_PLUGIN_URL = (
-    "https://chatgpt.com/plugins/plugins_6a739f43c3b48191b1281a9b2d48b409"
+    "https://chatgpt.com/plugins/plugin_asdk_app_6af4c4b2977c8191a01d02daccbd2125"
 )
 
 # Shim entry name -> skill directory name. The shims carry the legacy names every shipped

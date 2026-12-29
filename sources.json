@@ -17,7 +17,7 @@
     "currentPublicRelease": "v4.11.3",
     "currentGitRelease": "v4.11.4",
     "currentGitCommit": "402d6bab7cee3fc59240006c3bb3a70c5584f8a8",
-    "publicPluginUrl": "https://chatgpt.com/plugins/plugins_6a739f43c3b48191b1281a9b2d48b409",
+    "publicPluginUrl": "https://chatgpt.com/plugins/plugin_asdk_app_6af4c4b2977c8191a01d02daccbd2125",
     "lastPublicPublication": "2026-09-05",
     "distributionModel": "The public ChatGPT and Codex plugin is a reviewed snapshot. A GitHub push does not update directory users.",
     "releaseChecklist": [
