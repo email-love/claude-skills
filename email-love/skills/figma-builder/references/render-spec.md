@@ -1,7 +1,7 @@
 # Render spec: design-converter MJML JSON to plugin-valid Figma frames
 
 Audience: render agents transcribing the MJML JSON returned by the
-design-converter worker (SKILL.md, Phase 3 step 1) into Figma frames that the
+design-converter worker (SKILL.md, step B3) into Figma frames that the
 Email Love plugin will preview and export correctly. You may ONLY use what an
 external agent can write: layer names, geometry, auto-layout,
 fills/strokes/radii, TEXT node properties,
@@ -119,7 +119,7 @@ Across the modules of one assembled email:
 modules.
 
 **The remedy: the foundations phase fixes ONE content width, and every module uses it.** Foundations
-decides and records the number (converter Phase 2); Phase 3 applies it instead of the worker's. What
+decides and records the number; every module applies it instead of the worker's. What
 has to equal the library number is the TOTAL side inset, the section's horizontal padding plus the
 outer column's, because the worker splits that margin across the two levels however it likes. Carry
 it on the section and leave the outer column's horizontal padding at 0 unless the design needs an
@@ -427,8 +427,8 @@ broken email, or an email the plugin refuses to open.
 | Component properties | rarely; a campaign email is a one-off | **yes, they live here** (section 8) |
 
 The one-line test: **is this a whole email someone will send, or one block someone will place into
-many emails?** Heroes, footers, copy blocks, 2-up product rows, banners: those are modules. Phase 3
-of a migration builds **modules**, not emails.
+many emails?** Heroes, footers, copy blocks, 2-up product rows, banners: those are modules. A
+migration builds **modules**, not emails.
 
 **A module is not a small email.** An email template root *contains* wrapper components; a module
 *is* one of them, with no wrapper inside it and no `mainFrame` above it (section 2.3).
@@ -647,7 +647,7 @@ below applies to both.
   exporter's dark CSS forces every text span to `#FFFFFF`, paints `contentColor` on the WRAPPER, and
   forces section and column backgrounds to `transparent`, but it has no group selector, so a group's
   fill survives while its text turns white. Put the band fill on the group's columns instead. A
-  filled `mj-group` is a verification FAIL (skill Phase 3 step 5, Group 4).
+  filled `mj-group` is a verification FAIL.
 - Children: two or more `mj-column` frames with FIXED pixel widths.
 - Width math: the exporter emits the group width as
   `group.width / (section.width - section horizontal padding) * 100%`, and each inner column as
@@ -840,8 +840,7 @@ adjacent boundary  = 8 + 8 = 16px between adjacent card content
 Do not infer card width by dividing content width by column count (`560 / 3 = 186.67`) unless the
 measured source gutter is zero.
 
-The batch verification is in the skill's Phase 3 step 5 checklist under "Multi-column gutter
-present": list the horizontal padding on each column, confirm at least one side of each internal
+To verify a batch, list the horizontal padding on each column, confirm at least one side of each internal
 boundary carries the source gutter, and reject the module if not.
 
 #### 3.4.1 THE TWO COLUMN SWAP: the standard rebuild for an overlapping or bleeding image
@@ -1429,7 +1428,7 @@ prepend anything that looks like a tag, and never let the qualifier replace the 
 **The tags below the transcription set.** `mj-hero`, `mj-social`, `mj-navbar`, `mj-table`, and their
 children are real plugin node types, but this spec's detailed attribute mapping covers the core set
 only (sections 3 and 4). When the worker returns one of the others, compose the row from mapped
-primitives instead (the visual-pattern mapping in the skill's transcription step), and reserve
+primitives instead, and reserve
 `mj-hero` for the case where a design genuinely needs live text over a full-bleed background image.
 
 **A band with decorative art needs neither `mj-hero` nor a baked bitmap.** `mj-section` has no

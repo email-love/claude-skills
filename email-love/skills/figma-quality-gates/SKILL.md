@@ -6,8 +6,8 @@ description: >-
   mobile icon geometry, real image fills, cropped social icons, component-property
   semantics, source fidelity, Email Love structure, or differences between the Figma
   canvas and the Email Love plugin Preview/export. Do not use this skill to build, migrate,
-  or repair the modules themselves; route those tasks to figma-builder, migration-audit and
-  eds-converter, or template-repair first, then return here for acceptance.
+  or repair the modules themselves; do that work first, with figma-builder or template-repair
+  where they fit, then return here for acceptance.
 ---
 
 # Email Love Figma Quality Gates
@@ -17,8 +17,8 @@ This is an independent acceptance layer. The builder's report is evidence to ins
 ## Route before reviewing
 
 1. A whole library, legacy inventory, foundations, tokens, or several component categories
-   is a design-system migration. Use `migration-audit` to scope it and `eds-converter` for
-   the work.
+   is a design-system migration. This plugin does not do that work; use this skill to accept
+   or reject its results.
 2. One new campaign or sequence assembled from an existing library is builder work. Use
    `figma-builder`.
 3. One existing module or template with a rendering defect is repair work. Use
@@ -105,13 +105,3 @@ Use exactly one of these completion states:
 - `audit incomplete, missing source authority`: fidelity cannot be judged.
 
 Never shorten a deferred state to `complete`, `fixed`, or `verified`.
-
-## Staying current
-
-This is version 1.2.1 of this skill. If you have web access, check once per conversation quietly
-whether a newer version exists: fetch
-https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
-and compare this skill's version to the entry named `emaillove-figma-quality-gates`. If a newer
-version exists, mention it once at hand-off. claude.ai users re-upload
-`emaillove-figma-quality-gates.skill` from the latest GitHub release; Claude Code users run
-`claude plugin update email-love@email-love`.

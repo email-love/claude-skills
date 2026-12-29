@@ -1,6 +1,6 @@
 # Security and data handling
 
-These skills build, convert, audit, and repair emails inside your own Figma file. This document
+These skills build, repair, and check emails inside your own Figma file. This document
 lists every route through which data can leave your environment, what each one sends, when it
 fires, and how to avoid the ones you do not want. Several routes are optional: which ones apply
 to you depends on which connections you have added.
@@ -21,7 +21,7 @@ Figma API calls; they travel between Claude and Figma.
 
 ### 3. The direct conversion route (Path B fallback, optional)
 
-When the builder or converter has no existing component to instance and the Email Love export
+When the builder has no existing component to instance and the Email Love export
 tools (route 5) are not connected, it can send a design render to the Email Love design-converter:
 
 ```
@@ -73,8 +73,6 @@ external conversion service as route 3.
 ## What is NOT sent
 
 - The skills never send your Figma credentials, Claude credentials, or API keys anywhere.
-- The audit is strictly read-only on your source file and writes a local report; it uses none of
-  routes 3-6 by itself.
 - No route sends your whole Figma file. Conversion sends a render of the selected region;
   headless export reads the selected template's nodes.
 
@@ -100,9 +98,8 @@ If you cannot send design renders outside your environment:
 
 ## The source file stays read-only
 
-Throughout an audit and a migration, your existing file is a source to read, never a place to
-write. Screenshots and asset exports are reads. Every write goes to a separate target file. If a
-migration goes wrong, your originals are exactly where they were.
+When the builder converts an existing design, that design is a source to read, never a place to
+write. Screenshots and asset exports are reads.
 
 ## Reporting
 

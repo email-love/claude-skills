@@ -57,12 +57,13 @@ conversion and export verification fall back per B3 and the hand-off.
 
 **Scope escalation is a reroute, not a bigger build.** If the request expands into a whole
 library, foundations, variables, tokens, or multiple component categories, stop the builder
-workflow and route to `migration-audit` and then `eds-converter`. Do not continue one module
-at a time under this skill.
+workflow. That is a design-system migration, which this plugin does not cover: say so and point
+the user to the Email Love help center for the migration skills. Do not continue one module at a
+time under this skill.
 
 ## Which model to run this with
 
-**Path B, and the migration-audit and eds-converter skills, deserve your strongest model.**
+**Path B deserves your strongest model.**
 **Path A, once a design system is already synced and verified, is a smaller job** that a
 faster, cheaper model handles reliably.
 
@@ -504,11 +505,11 @@ Then, either way:
   account's plan), so if the user does not see it, say so.
 - Do not write `saveCategory` or `saveName` plugin data: the plugin reads neither.
 
-A whole legacy library is a migration: route to `migration-audit` and then `eds-converter`
-instead of converting template after template here.
+A whole legacy library is a migration, which this plugin does not cover. Say so instead of
+converting template after template here.
 
-When reusable modules were created or repaired during a build and the `figma-quality-gates`
-skill is installed, offer it as an independent acceptance pass before the user relies on them.
+When reusable modules were created or repaired during a build, offer the `figma-quality-gates`
+skill as an independent acceptance pass before the user relies on them.
 
 ---
 
@@ -752,30 +753,14 @@ Two reference files carry the ground truth this skill does not restate:
 - **`structure.md`**, the plugin's own conventions read out of its source: how a node is
   identified, the full node type list, the leaf pair rules, and every writable plugin data key.
 
-**Path B does not work without them.** Look for them in this order and use the first that exists:
-
-1. `references/render-spec.md` and `references/structure.md`, in this skill's standalone bundle;
-2. `../eds-converter/references/render-spec.md` and `../eds-converter/references/structure.md`,
-   in the installed email-love plugin;
-3. the copies in this repository's `eds-converter` skill on GitHub, pinned to this skill's release
-   tag, never `main`.
-
-If you cannot reach them and cannot install that skill, say so and stop rather than transcribing
-from memory.
+**Path B does not work without them.** Both are in this skill's folder:
+[render-spec.md](references/render-spec.md) and [structure.md](references/structure.md). If you
+cannot read them, say so and stop rather than transcribing from memory.
 
 One framing note: the render spec was written for migrations (a read-only legacy source, a
 separate target file). Here the target is the user's build file and the read-only source is the
 design you converted in B2. Its section 0.3.1, the single content width, says a migration's
 foundations phase fixes that number: on Path A the design system already fixed it, so read it
-off the components you instance; on Path B you fix it in B2. Every other rule applies unchanged.
-
-## Staying current
-
-This is version 2.13.4 of this skill. If you have web access, check once per conversation
-(quietly, without narrating it) whether a newer version exists: fetch
-https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
-and compare this skill's own version to the entry named `emaillove-figma-builder` (the legacy
-name this skill is versioned under). If a newer version exists, mention it once at hand-off with
-the update path for the user's surface: claude.ai users re-upload the .skill file from the
-newest release, which attaches all four bundles; Claude Code plugin users run the marketplace
-update. With no web access, skip this silently.
+off the components you instance; on Path B you fix it in B2. Where it points to the audit's palette,
+type ramp, spacing, or scale factor, use the design system's values on Path A and the ones you
+recorded in B2 on Path B. Every other rule applies unchanged.

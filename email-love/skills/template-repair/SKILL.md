@@ -1,6 +1,6 @@
 ---
 name: template-repair
-description: Diagnose and repair an existing Email Love email template or reusable module in Figma when the plugin rejects it, the canvas and export disagree, content flattens into images, Outlook clips text, mobile stacking or spacing is wrong, links or images fail, dark mode breaks, or component properties stop working. Use for targeted repair of Email Love structures that already exist. Do not use to create a new campaign, convert an ordinary Figma comp, or migrate a legacy library; route those to figma-builder or migration-audit and eds-converter.
+description: Diagnose and repair an existing Email Love email template or reusable module in Figma when the plugin rejects it, the canvas and export disagree, content flattens into images, Outlook clips text, mobile stacking or spacing is wrong, links or images fail, dark mode breaks, or component properties stop working. Use for targeted repair of Email Love structures that already exist. Do not use to create a new campaign, convert an ordinary Figma comp, or migrate a legacy library; use figma-builder for a campaign or a single comp.
 ---
 
 # Email Love Template Repair
@@ -47,8 +47,8 @@ repair; repair the marker per the symptom matrix.
 
 No provenance at all, reroute: a frame with zero Email Love tags anywhere, no tagged ancestry,
 and no history of exporting is an ordinary comp, however email-shaped it looks. Use
-`figma-builder` for one ordinary Figma comp or new campaign, `migration-audit` for a legacy
-library assessment, and `eds-converter` for an approved migration.
+`figma-builder` for one ordinary Figma comp or new campaign. Moving a whole legacy library over is
+a migration, which this plugin does not cover: say so and stop.
 
 Ambiguous provenance: ask the user one focused question (did this ever export through the Email
 Love plugin?) or run a focused read-only inspection. Do not mutate anything to settle the question.
@@ -76,18 +76,13 @@ Read these three local references for every task:
 - [Symptom and cause matrix](references/symptom-cause-matrix.md)
 - [Repair verification and report](references/repair-verification.md)
 
-Before any structural repair, read the authoritative Email Love render sources, using the first
-of these that exists:
+Before any structural repair, read the authoritative Email Love render sources, which sit with the
+`figma-builder` skill in this plugin:
 
-1. `references/render-spec.md` and `references/structure.md` (this skill's standalone bundle);
-2. `../eds-converter/references/render-spec.md` and `../eds-converter/references/structure.md`
-   (the installed email-love plugin);
-3. the copies in this repository's `eds-converter` skill on GitHub, pinned to this skill's release
-   tag, never `main`, whose rules may be newer than this skill.
+- `../figma-builder/references/render-spec.md`
+- `../figma-builder/references/structure.md`
 
-When the target is composed from design-system instances, also read the current Builder skill, same
-order: `references/figma-builder-skill.md` (standalone bundle),
-`../figma-builder/SKILL.md` (installed plugin), or the repository copy pinned to this release.
+When the target is composed from design-system instances, also read `../figma-builder/SKILL.md`.
 
 Keep its Path A discipline: do not open or restructure instance internals. Replace the instance or
 fix the source component under the user's chosen scope. If the authoritative files cannot be read,
@@ -195,13 +190,3 @@ Revise the estimate when the evidence changes the repair scope.
 Return the repair report from the verification reference. Include the original and working-copy
 node ids, the proven cause, every node changed, before and after evidence, the three verification
 states, any private-data or inbox-test handoff, and whether the original remained untouched.
-
-## Staying current
-
-This is version 1.3.2 of this skill. If you have web access, check once per conversation quietly
-whether a newer version exists: fetch
-https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
-and compare this skill's version to the entry named `emaillove-template-repair`. If a newer version
-exists, mention it once at hand-off. claude.ai users re-upload `emaillove-template-repair.skill`
-from the newest release; Claude Code plugin users run the marketplace update. If you have no web
-access, skip this silently.
