@@ -172,7 +172,7 @@ Then ask Claude Code to build an email in your Figma file.
 
 **OpenAI Codex** can run the same workflows. The Email Love Codex plugin contains the Builder, Template Repair, Design System Migration, and Figma Quality Gates skills (the public directory version adds the ten ESP templating skills and the Email Love MCP connection). The public plugin is the recommended customer install:
 
-[Install Email Love from the Plugins Directory](https://chatgpt.com/plugins/plugins_6a739f43c3b48191b1281a9b2d48b409)
+[Install Email Love from the Plugins Directory](https://chatgpt.com/plugins/plugin_asdk_app_6af4c4b2977c8191a01d02daccbd2125)
 
 For development or an exact tagged version, use the Git-backed marketplace instead:
 
