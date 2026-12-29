@@ -20,7 +20,6 @@
     "mjml",
     "esp"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://help.emaillove.com/plugin/ai/agents-in-figma",
   "privacyPolicyUrl": "https://emaillove.com/privacy-policy",
   "termsOfServiceUrl": "https://emaillove.com/terms",
