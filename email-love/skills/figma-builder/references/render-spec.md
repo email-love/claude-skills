@@ -676,7 +676,7 @@ Figma rendered on canvas, the email declares a different one, and a pinned colum
 
 Three independent sources of drift stack up:
 
-1. **Same family name, different binary.** Figma renders its own bundled Inter; the exporter writes
+1. **Same family name, different binary.** Figma renders its own copy of Inter; the exporter writes
    `font-family: Inter, Arial` and emits an `mj-font` link to
    `fonts.googleapis.com/css2?family=Inter`, so the email renders Google's build. A fraction of a
    pixel of difference is enough to wrap a row.
@@ -1027,8 +1027,8 @@ it is not optional.
 
 The route, since `figma.createImageAsync` is unavailable to an agent:
 
-1. `download_assets` on the NODE in the source file (`get_screenshot` on the node, or
-   `node.exportAsync`, do the same job), at 2x, to a local PNG.
+1. Export the NODE in the source file as a PNG at 2x, with the Figma connection's asset export tool
+   (`get_screenshot` on the node, or `node.exportAsync`, do the same job).
 2. **Open the exported PNG before you upload it, and look at it.** Three failure modes each present
    as a layout bug rather than an asset bug:
    1. **Baked-in white.** A node whose own background is white exports opaque, and dropped onto a
@@ -1052,7 +1052,7 @@ The route, since `figma.createImageAsync` is unavailable to an agent:
 
    For a sliced icon set, composite each one onto its real band color and look at the result before
    uploading.
-3. `upload_assets` to place that PNG onto the `mj-image` rectangle in the target file. The crop is
+3. Use the Figma connection's asset upload tool to place that PNG onto the `mj-image` rectangle in the target file. The crop is
    baked into the pixels now, so the fill is a plain `scaleMode: 'FILL'` with an identity transform.
 4. Verify against a screenshot of the SOURCE NODE, never against the source's raw asset.
 
@@ -1093,7 +1093,7 @@ design system's established patterns, and record which you chose and why in the 
 ### 4.2.2 Recovering assets from a combined raster
 
 A source design often carries a row of small things as ONE image: social icons, payment badges,
-app-store buttons, rating stars. The email needs them apart, because each icon is its own `mj-image`
+store badges, rating stars. The email needs them apart, because each icon is its own `mj-image`
 with its own `href`.
 
 **Slice the raster. Do not conclude the assets are missing**, ask the customer for them, or ship
@@ -1101,8 +1101,8 @@ empty rectangles: they exist in fused form and have to be cut out of a render.
 
 The route:
 
-1. **Render the strip large.** `download_assets` on the strip node at 3x or 4x. A plain screenshot
-   is capped at the node's own pixel size, which leaves too few pixels per icon to crop from.
+1. **Render the strip large.** Use the Figma connection's asset export tool on the strip node, at 3x
+   or 4x. A plain screenshot is capped at the node's own pixel size, which leaves too few pixels per icon to crop from.
 2. **Find the boundaries by inspecting the image, never by dividing the width into equal columns.**
    Profile the render: sum brightness, or alpha, per column, then read off the runs of ink separated
    by runs of background and take one cluster per icon. That also counts the icons, which catches a

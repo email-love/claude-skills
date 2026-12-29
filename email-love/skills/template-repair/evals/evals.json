@@ -56,7 +56,7 @@
    "files": [],
    "assertions": [
     "Probes for Email Love exporter tools",
-    "Gives Claude connector guidance rather than a Codex login command",
+    "Gives Claude connector guidance, not login steps for a different app",
     "Reports exporter as deferred",
     "Does not call the repair fixed"
    ]

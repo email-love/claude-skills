@@ -30,8 +30,8 @@ container filled by instancing or transcription.
 
 ## Before you start
 
-You need the Figma MCP connected to the user's file and the Email Love plugin installed in that
-file (latest version). If the Figma MCP exposes a `figma-use` skill or a
+You need the Figma MCP connected to the user's file and the latest version of the
+Email Love plugin available in that file. If the Figma MCP exposes a `figma-use` skill or a
 `skill://figma/figma-use/SKILL.md` resource, read it before running any plugin-API code.
 
 **Run a non-mutating setup check before promising a build.** Without writing anything, confirm:
@@ -309,13 +309,12 @@ Four questions, one batch, on top of the Step 1 brief:
 ## B2: Where the design comes from, best first
 
 - **Their own past email.** Accept an HTML file from their ESP, an `.eml`, or a screenshot.
-  Render HTML headlessly to PNG at the email width with `--force-device-scale-factor=2`. Use a
-  screenshot as is.
+  Render HTML to PNG at the email width and 2x scale. Use a screenshot as is.
 - **Their own non-Email-Love Figma design.** Screenshot the frame via the Figma MCP
   (`get_screenshot`) and convert that. Their file stays read-only.
 - **A comp you design for them.** When they have nothing. Write the layout as a single HTML file
-  at the email width using their real colors, fonts, and copy, render it headless at 2x, and
-  convert that render. Step 2 inspiration decides the section order and pacing; the brand
+  at the email width using their real colors, fonts, and copy, render it at 2x, and convert
+  that render. Step 2 inspiration decides the section order and pacing; the brand
   interview decides every color and typeface.
 
 **First judge whether the design you were handed is AUTHORITATIVE about geometry, because only then
@@ -368,11 +367,10 @@ coming out as 30 and 16 (ratio 1.88) used 1.83 on the headline and 2.19 on the b
 size looks wrong, suspect the factor, not the style: re-derive it, re-divide everything, re-run
 the check.
 
-Rendering, whichever HTML you start from: headless Chrome with
-`--headless=new --screenshot --window-size=<email width>,<tall enough for the whole email>
---force-device-scale-factor=2`. It saves a PNG in the current folder under the same name every
-time, so run it in a temporary folder and rename each render before the next. Then trim any
-trailing blank space before sending, or the worker invents spacers.
+Rendering, whichever HTML you start from: use a browser with no visible window, exactly as wide as
+the email and tall enough to show all of it, at a device scale factor of 2. Save each render as a
+PNG under its own name, so one never overwrites another. Then trim any trailing blank space before
+sending, or the worker invents spacers.
 
 Never convert a competitor's email or an Email Love library preview: a clone stays a clone.
 
@@ -392,7 +390,7 @@ route below.
   `User-Agent: emaillove-skills/1.9.1 (+https://github.com/email-love/claude-skills)`. Send no
   `Authorization` header and no credentials: the worker serves anonymous requests on the Free
   tier. If a request comes back `403` with the body `error code: 1010`, the HTTP client's
-  default User-Agent is blocked (Python's urllib is): set the one above and retry.
+  default User-Agent is blocked: set the one above and retry.
 - **Body:** `{ "screenshot": "<raw base64, no data: prefix>", "screenshotMime": "image/png" }`.
   **Set the mime correctly.** It defaults to PNG; a JPEG declared as PNG silently loses quality.
 - **`promptInputs` (optional, and worth it whenever you know the design).** The worker treats

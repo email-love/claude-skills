@@ -177,8 +177,8 @@ a pass from the canvas or from node metadata.
 
 - The Getting Started/User Guide explains selection, editing properties, mobile Preview,
   dark-mode Preview, export, and how to save/upload modules.
-- It links to the current Email Love help documentation, including
-  <https://help.emaillove.com/plugin/getting-started/overview>.
+- It links to the current Email Love help documentation, including the
+  [getting started guide](https://help.emaillove.com/plugin/getting-started/overview).
 - Any placeholder, provisional link, approved crop, raw ESP token, or deferred client test is
   listed explicitly.
 - Completion status uses the vocabulary in `SKILL.md`.
