@@ -1,6 +1,16 @@
 # Email Love
 
-Official [Email Love](https://emaillove.com) plugin for Claude. It teaches Claude to build, repair, audit, and migrate export-ready emails and design systems inside your own Figma file, using the Email Love Figma plugin's frame structure, so what Claude builds exports to any ESP.
+Research, build and export marketing emails.
+
+Turn a brief into an editable draft in Email Love Builder. Use your brand guide, templates and components to create a welcome email, announce a product or write a newsletter.
+
+Looking for ideas? Search real campaigns and customer journeys in the Email Love library. Compare how brands write subject lines, introduce an offer and follow up after a purchase.
+
+In Builder, refine the copy, translate it and preview your email in light and dark mode. Check links and merge tags, send a test email and request sign-off. Export HTML and MJML or push a template to your connected email platform.
+
+You can also build and repair email templates in Figma, and migrate design systems.
+
+Sign in with your Email Love account to use the library and Builder. Builder requires a linked workspace and respects your role and permissions. Figma rendering requires an eligible linked account. AI actions and exports may count toward plan limits. Web exports create a public page.
 
 ## What is inside
 
@@ -31,9 +41,10 @@ Try it with: "Check whether Email Love is set up correctly. Don't change my Figm
 Nothing runs in the background. Every route below fires only while Claude is working on your request.
 
 - **Figma** (`mcp.figma.com`): reads and writes your Figma file through the official Figma MCP, under your Figma account.
-- **Email Love connector** (`chat.emaillove.com`), included with this plugin, run by Email Love, and used only after you sign in. It works under your Email Love account and does two things:
+- **Email Love connector** (`chat.emaillove.com`), included with this plugin, run by Email Love, and used only after you sign in. It works under your Email Love account and does three things:
   - Inspiration: searches the Email Love library of marketing emails, brands, and journeys. It sends your search terms.
   - Email Love Builder: reads, creates, and edits emails, campaigns, brand guides, and design systems in your Builder workspace, and exports them. When you ask, it can also send a test email, request sign-off, or push an email to an email platform you have connected in Builder. It sends the content of those requests.
+  - Figma rendering: turns an Email Love frame from your Figma file into HTML with a preview link. It sends that frame's data and images.
 - **Email Love export tools** (`mcp.emaillove.com`), not included and never required: if you have already connected this separate Email Love server yourself, the skills can use it to convert a design, compile an email to HTML, and render previews.
 - **Email Love design converter** (`convert.emaillove.com`), fallback when those export tools are not connected: a PNG or JPEG render of the design region plus its text content and dimensions, sent anonymously, so Claude can transcribe a design into Email Love frames.
 - **Version check** (`raw.githubusercontent.com/email-love/claude-skills`): once per conversation, each skill may fetch this plugin's public `marketplace.json` to tell you when a newer version exists. Nothing about you is sent.

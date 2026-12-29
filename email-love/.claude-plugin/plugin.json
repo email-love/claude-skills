@@ -1,7 +1,7 @@
 {
   "name": "email-love",
   "displayName": "Email Love",
-  "description": "Design and repair production-ready emails in Figma, export clean HTML to any ESP, and audit or migrate existing design systems into the Email Love structure. Includes the Email Love connector for email inspiration and your Email Love Builder workspace.",
+  "description": "Research, build and export marketing emails. Turn a brief into an editable draft in Email Love Builder, search real campaigns and customer journeys for ideas, and build, repair or migrate email templates in Figma.",
   "version": "1.10.5",
   "author": {
     "name": "Email Love",

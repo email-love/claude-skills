@@ -44,7 +44,10 @@ until you sign in with your Email Love account, and they run under that account:
 - The Builder tools read, create, edit, and export emails, campaigns, brand guides, and design
   systems in your Email Love Builder workspace. When you ask, they can also send a test email,
   request sign-off, or push an email to an email platform you have connected in Builder. They
-  send the content of those requests, and what you save stays in your Builder workspace.
+  send the content of those requests, and what you save stays in your Builder workspace. A web
+  export publishes a public copy of the email.
+- The Figma rendering tool turns one Email Love frame from your Figma file into HTML with a
+  preview link. It sends that frame's data and images.
 
 ### 5. The Email Love export tools (optional, not included, connected by you)
 
