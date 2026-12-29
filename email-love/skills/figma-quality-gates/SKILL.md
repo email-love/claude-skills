@@ -1,0 +1,117 @@
+---
+name: figma-quality-gates
+description: >-
+  Audit an Email Love Figma design-system migration batch or reusable module before it is
+  approved. Use for independent QA, completion review, or regression checks involving
+  mobile icon geometry, real image fills, cropped social icons, component-property
+  semantics, source fidelity, Email Love structure, or differences between the Figma
+  canvas and the Email Love plugin Preview/export. Do not use this skill to build, migrate,
+  or repair the modules themselves; route those tasks to figma-builder, migration-audit and
+  eds-converter, or template-repair first, then return here for acceptance.
+---
+
+# Email Love Figma Quality Gates
+
+This is an independent acceptance layer. The builder's report is evidence to inspect, not proof.
+
+## Route before reviewing
+
+1. A whole library, legacy inventory, foundations, tokens, or several component categories
+   is a design-system migration. Use `migration-audit` to scope it and `eds-converter` for
+   the work.
+2. One new campaign or sequence assembled from an existing library is builder work. Use
+   `figma-builder`.
+3. One existing module or template with a rendering defect is repair work. Use
+   `template-repair`.
+4. Use this skill after any of those workflows to accept or reject the result.
+
+If scope expands during a build, reroute immediately. A campaign build must not silently
+turn into a library migration.
+
+## Load only the relevant references
+
+- Read [quality-gates.md](references/quality-gates.md) for every audit.
+- Read [snapshot-schema.md](references/snapshot-schema.md) when producing or validating the
+  machine-readable audit snapshot.
+- Read [run-learnings.md](references/run-learnings.md) when explaining why these gates exist
+  or reviewing a similar failure pattern.
+
+## Audit workflow
+
+### 1. Establish the authority
+
+Record the source reference for each module and which design is authoritative. If the
+source is missing or ambiguous, return `audit incomplete, missing source authority`. Do not
+approve from memory or from a prose build report.
+
+### 2. Enforce the proof batch
+
+Before a normal migration batch, require a proof batch of no more than four modules. Cover
+as many of these risk classes as the source contains:
+
+- a full-width or deliberately cropped photo;
+- a grouped icon-and-text row;
+- a multi-column module with component properties;
+- a footer or social-icon row.
+
+Release no later module until every proof module passes production desktop and mobile
+Preview/export. If the exporter is unavailable, stop after the proof batch and request the
+human Preview check. Canvas evidence cannot waive this gate.
+
+### 3. Capture an audit snapshot
+
+Create one JSON snapshot using [snapshot-schema.md](references/snapshot-schema.md). Measure
+the actual nodes and component-property bindings; do not copy claims from a report. Include
+the selected mobile viewports and separate desktop and mobile exporter status.
+
+### 4. Apply the structural and geometry rules
+
+Check the snapshot against every rule in [snapshot-rules.md](references/snapshot-rules.md),
+module by module, and write out the mobile width calculation for each group at each viewport.
+
+Every reported error is a failed gate and every warning needs a written disposition. The
+rules fail closed, never to silent defaults. Documented render-contract exceptions
+(top-aligned multi-column axes, bordered-group headroom) are declared in the snapshot, not
+waived by the reviewer. A passing snapshot is snapshot validation only, never production
+acceptance.
+
+### 5. Inspect icon and social assets
+
+Take a screenshot of each icon node on its own and apply the perimeter check in
+[snapshot-rules.md](references/snapshot-rules.md).
+
+The check is a heuristic with four outcomes, defined there: `pass`, `needs-review`,
+`not-applicable`, and `error`. Only `pass` is automatic. Inspect one image per independently
+linked social icon, do not approve an unverified sprite crop, and never alter approved brand
+artwork to satisfy the heuristic.
+
+### 6. Compare source and production renders
+
+Compare a fresh Figma screenshot with the authoritative source, then compare both desktop
+and mobile Email Love plugin renders. Check crop, focal point, aspect ratio, type hierarchy,
+spacing, stacking, link independence, and the false state of every BOOLEAN property.
+
+The exporter render is the arbiter. A clean canvas proves only the canvas.
+
+### 7. Report gate-by-gate
+
+Use exactly one of these completion states:
+
+- `complete`: source, structure, assets, properties, canvas, desktop export, mobile export,
+  and handoff gates all pass;
+- `canvas and structure ready, exporter verification deferred`: production render evidence
+  is unavailable;
+- `batch rejected, repair required`: one or more gates fail;
+- `audit incomplete, missing source authority`: fidelity cannot be judged.
+
+Never shorten a deferred state to `complete`, `fixed`, or `verified`.
+
+## Staying current
+
+This is version 1.2.1 of this skill. If you have web access, check once per conversation quietly
+whether a newer version exists: fetch
+https://raw.githubusercontent.com/email-love/claude-skills/main/.claude-plugin/marketplace.json
+and compare this skill's version to the entry named `emaillove-figma-quality-gates`. If a newer
+version exists, mention it once at hand-off. claude.ai users re-upload
+`emaillove-figma-quality-gates.skill` from the latest GitHub release; Claude Code users run
+`claude plugin update email-love@email-love`.

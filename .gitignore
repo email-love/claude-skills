@@ -1,0 +1,5 @@
+plugins/email-love/skills/emaillove-figma-builder-workspace/
+plugins/email-love/skills/figma-builder/evals/
+dist/
+.DS_Store
+plugins/email-love/skills/emaillove-migration-audit-workspace/

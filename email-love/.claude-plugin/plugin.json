@@ -1,0 +1,28 @@
+{
+  "name": "email-love",
+  "displayName": "Email Love",
+  "description": "Design and repair production-ready emails in Figma, export clean HTML to any ESP, and audit or migrate existing design systems into the Email Love structure. Includes the Email Love connector for email inspiration and your Email Love Builder workspace.",
+  "version": "1.10.5",
+  "author": {
+    "name": "Email Love",
+    "email": "hello@emaillove.com",
+    "url": "https://emaillove.com"
+  },
+  "homepage": "https://emaillove.com/figma-plugin",
+  "repository": "https://github.com/email-love/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "figma",
+    "email-design",
+    "design-system",
+    "html-email",
+    "mjml",
+    "esp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://help.emaillove.com/plugin/ai/agents-in-figma",
+  "privacyPolicyUrl": "https://emaillove.com/privacy-policy",
+  "termsOfServiceUrl": "https://emaillove.com/terms",
+  "supportUrl": "https://help.emaillove.com"
+}
