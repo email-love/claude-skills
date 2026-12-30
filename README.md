@@ -9,7 +9,7 @@ Two things are separate, and you may need both:
 1. **The Email Love plugin** teaches Claude the Email Love workflows. It also includes the Email Love connector (`https://chat.emaillove.com/mcp`), for campaign research and Email Love Builder. Claude asks you to sign in to Email Love before it uses it.
 2. **The [official Figma MCP](https://help.figma.com/hc/en-us/articles/32132100833559)** lets Claude read and write your Figma file. You connect it yourself, and it is required for canvas work. Export runs in the Email Love Figma plugin.
 
-**Claude.ai, the desktop app, and Cowork:** enable **code execution** under **Settings → Capabilities**, open [Customize → Plugins](https://claude.ai/customize/plugins), find **Email Love**, and click **Add**.
+**Claude.ai, the desktop app, and Cowork:** enable **code execution** under **Settings → Capabilities**, open the [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) in Claude, and click **Add**.
 
 **Claude Code** (one-time, from any terminal):
 
@@ -22,7 +22,7 @@ There are two versions, and you only need one:
 
 | Version | Where to get it | What it has |
 | --- | --- | --- |
-| Claude directory | [Customize → Plugins](https://claude.ai/customize/plugins) | The connector and three skills: figma-builder, template-repair, and figma-quality-gates |
+| Claude directory | [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) | The connector and three skills: figma-builder, template-repair, and figma-quality-gates |
 | GitHub | This marketplace, `email-love/claude-skills` | The same, plus migration-audit and eds-converter for moving an existing library to Email Love |
 
 The directory version is built from the [`claude-directory`](https://github.com/email-love/claude-skills/tree/claude-directory) branch.
@@ -122,7 +122,7 @@ The reason this matters: faithfully preserving the proportions of a file that wa
 Works on every plan, including Free (web and desktop, not mobile).
 
 1. Enable **code execution** under **Settings → Capabilities** (Team/Enterprise: an org owner must enable code execution and skills in Organization Settings first).
-2. Open [Customize → Plugins](https://claude.ai/customize/plugins), find **Email Love**, and click **Add**. For the migration skills, click **Add → Add marketplace** instead, enter `email-love/claude-skills`, and install **Email Love** from there. Install one or the other, not both.
+2. Open the [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) in Claude and click **Add**. For the migration skills, open **Customize → Plugins** and click **Add → Add marketplace** instead, enter `email-love/claude-skills`, and install **Email Love** from there. Install one or the other, not both.
 3. Open the plugin's page and connect Email Love under **Connectors**.
 4. Ask Claude to build an email in your Figma file.
 
