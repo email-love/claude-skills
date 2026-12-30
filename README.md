@@ -6,17 +6,26 @@ Official [Claude](https://claude.com) skills for [Email Love](https://emaillove.
 
 Two things are separate, and you may need both:
 
-1. **The skills** (this repo) teach Claude the Email Love workflows.
-2. **The connections** give Claude tools: the [official Figma MCP](https://help.figma.com/hc/en-us/articles/32132100833559) to read and write your Figma file (required for canvas work), and optionally the Email Love MCP (`https://chat.emaillove.com/mcp`) for campaign research. Export runs in the Email Love Figma plugin. Installing a skill does not create a connection, and connecting a tool does not install a skill.
+1. **The Email Love plugin** teaches Claude the Email Love workflows. It also includes the Email Love connector (`https://chat.emaillove.com/mcp`), for campaign research and Email Love Builder. Claude asks you to sign in to Email Love before it uses it.
+2. **The [official Figma MCP](https://help.figma.com/hc/en-us/articles/32132100833559)** lets Claude read and write your Figma file. You connect it yourself, and it is required for canvas work. Export runs in the Email Love Figma plugin.
 
-**Claude Code** (recommended, one-time, from any terminal):
+**Claude.ai, the desktop app, and Cowork:** enable **code execution** under **Settings → Capabilities**, open the [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) in Claude, and click **Add**.
+
+**Claude Code** (one-time, from any terminal):
 
 ```bash
 claude plugin marketplace add email-love/claude-skills
 claude plugin install email-love@email-love
 ```
 
-**Claude.ai** (web and desktop): enable **code execution** under **Settings → Capabilities**, download the `.skill` bundles from the [latest release](https://github.com/email-love/claude-skills/releases/latest), and upload them under **Customize → Skills → + → Create skill → Upload a skill**.
+There are two versions, and you only need one:
+
+| Version | Where to get it | What it has |
+| --- | --- | --- |
+| Claude directory | [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) | The connector and three skills: figma-builder, template-repair, and figma-quality-gates |
+| GitHub | This marketplace, `email-love/claude-skills` | The same, plus migration-audit and eds-converter for moving an existing library to Email Love |
+
+The directory version is built from the [`claude-directory`](https://github.com/email-love/claude-skills/tree/claude-directory) branch.
 
 Then try these, in order:
 
@@ -76,7 +85,7 @@ legacy libraries route to Migration Audit and EDS Converter.
 
 Already have a Figma design system or template library that was not built with Email Love? This skill scopes the migration before anyone commits. It is strictly read-only: it splits your designs into a deduplicated module inventory and classifies every module (live-text convertible, editable-image candidate, hybrid, or not emailable, with any design concession named), works out whether your file is drawn at email scale, extracts your brand foundations (type ramp with email-safe fallbacks, palette, proposed theme colors, spacing, buttons), flags risks like unlicensed fonts or components living in unshared library files, and produces a shareable migration report with an effort estimate and a hand-off into conversion.
 
-One install (see **Start here** above) carries all five skills: `/email-love:migration-audit`, `/email-love:eds-converter`, `/email-love:figma-builder`, `/email-love:template-repair`, and `/email-love:figma-quality-gates`.
+One install of the GitHub version (see **Start here** above) carries all five skills: `/email-love:migration-audit`, `/email-love:eds-converter`, `/email-love:figma-builder`, `/email-love:template-repair`, and `/email-love:figma-quality-gates`.
 
 Want ESP templating too? The same marketplace carries `emaillove-esp`, which installs all ten Email Love ESP skills (Braze Liquid, Customer.io Liquid, HubSpot HubL, Iterable Handlebars, Klaviyo Django, Marketo Velocity, MoEngage Jinja, Sailthru Zephyr, SFMC AMPscript, Zeta ZML) in one step, sourced at a pinned commit from their canonical home in [email-love/esp-skills](https://github.com/email-love/esp-skills):
 
@@ -86,7 +95,7 @@ claude plugin install emaillove-esp@email-love
 
 Prefer one platform at a time? Add the esp-skills marketplace directly and install individually: `claude plugin marketplace add email-love/esp-skills`.
 
-On Claude.ai, upload the `.skill` file from [releases](https://github.com/email-love/claude-skills/releases) instead. Using Codex or ChatGPT? See the section near the end of this page.
+On Claude.ai, open **Customize → Plugins**, click **Add → Add marketplace**, and enter `email-love/claude-skills`. Using Codex or ChatGPT? See the section near the end of this page.
 
 ### emaillove-eds-converter
 
@@ -113,9 +122,11 @@ The reason this matters: faithfully preserving the proportions of a file that wa
 Works on every plan, including Free (web and desktop, not mobile).
 
 1. Enable **code execution** under **Settings → Capabilities** (Team/Enterprise: an org owner must enable code execution and skills in Organization Settings first).
-2. Download the `.skill` file you need from the [latest release](https://github.com/email-love/claude-skills/releases/latest). Every release attaches all five skill bundles.
-3. Go to **Customize → Skills → + → Create skill → Upload a skill** and upload the file.
+2. Open the [Email Love plugin](https://claude.ai/customize/plugins/id/080f2dc5-6112-4496-8666-296c07d963c5%40anthropic-plugin-directory?via=directory) in Claude and click **Add**. For the migration skills, open **Customize → Plugins** and click **Add → Add marketplace** instead, enter `email-love/claude-skills`, and install **Email Love** from there. Install one or the other, not both.
+3. Open the plugin's page and connect Email Love under **Connectors**.
 4. Ask Claude to build an email in your Figma file.
+
+Can't add plugins? Download the `.skill` files from the [latest release](https://github.com/email-love/claude-skills/releases/latest) and upload them under **Customize → Skills → + → Create skill → Upload a skill**. They don't include the connector.
 
 ### Claude Code (recommended: plugin marketplace)
 
@@ -200,8 +211,7 @@ Related guides:
 ## Security and data handling
 
 Most of what these skills do stays inside your own Figma file. The routes that can send data
-outside it - conversion, the optional Email Love MCP's export and preview tools, and the research
-tools - are enumerated one by one in [SECURITY.md](SECURITY.md): what each sends, when it fires,
+outside it - conversion, the Email Love connector, and the optional export tools - are enumerated one by one in [SECURITY.md](SECURITY.md): what each sends, when it fires,
 and how to avoid it for sensitive material.
 
 ## Support

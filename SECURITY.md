@@ -21,8 +21,8 @@ Figma API calls; they travel between Claude and Figma.
 
 ### 3. The direct conversion route (Path B fallback, optional)
 
-When the builder or converter has no existing component to instance and the Email Love MCP is
-not connected, it can send a design render to the Email Love design-converter:
+When the builder or converter has no existing component to instance and the Email Love export
+tools (route 5) are not connected, it can send a design render to the Email Love design-converter:
 
 ```
 https://convert.emaillove.com
@@ -34,10 +34,25 @@ request authenticates as an anonymous free user; no account identity is attached
 caches conversions by a hash of the screenshot; a `nocache=1` query parameter skips the cache
 read and write when a design must not be cached.
 
-### 4. The Email Love MCP (optional, connected and authenticated by you)
+### 4. The Email Love connector (included with the plugin, used only after you sign in)
 
-If you add `https://mcp.emaillove.com/mcp` as a connection, its tools run under your Email Love
-account (OAuth or license key). Depending on which tools a skill uses:
+The plugin includes `https://chat.emaillove.com/mcp`, run by Email Love. Its tools can't be used
+until you sign in with your Email Love account, and they run under that account:
+
+- The inspiration tools (`search_emails`, `fetch_email`, brand and journey tools) query the
+  Email Love library. They send your search terms, not your designs.
+- The Builder tools read, create, edit, and export emails, campaigns, brand guides, and design
+  systems in your Email Love Builder workspace. When you ask, they can also send a test email,
+  request sign-off, or push an email to an email platform you have connected in Builder. They
+  send the content of those requests, and what you save stays in your Builder workspace. A web
+  export publishes a public copy of the email.
+- The Figma rendering tool turns one Email Love frame from your Figma file into HTML with a
+  preview link. It sends that frame's data and images.
+
+### 5. The Email Love export tools (optional, not included, connected by you)
+
+If you add `https://mcp.emaillove.com/mcp` as a connection yourself, its tools run under your
+Email Love account (OAuth or license key). Depending on which tools a skill uses:
 
 - `emaillove_convert_design` sends the conversion the same place route 3 does, but authenticated
   and server-side: you pass a file key and node id, and the SERVER renders the node through the
@@ -47,10 +62,8 @@ account (OAuth or license key). Depending on which tools a skill uses:
   Email Love's CDN so the exported HTML can reference them. The compiled HTML is stored briefly
   under a preview token so a preview URL works.
 - `emaillove_preview_email` renders compiled HTML to desktop and mobile screenshots server-side.
-- The research tools (`search_emails`, `fetch_email`, brand and journey tools) only QUERY the
-  public emaillove.com library; they send your search terms, not your designs.
 
-### 5. The Email Love Figma plugin (your own action)
+### 6. The Email Love Figma plugin (your own action)
 
 Exporting or previewing through the plugin itself, including its manual AI Import, sends your
 design to the same Email Love services under your plugin account. Manual AI Import makes the
@@ -61,7 +74,7 @@ external conversion service as route 3.
 
 - The skills never send your Figma credentials, Claude credentials, or API keys anywhere.
 - The audit is strictly read-only on your source file and writes a local report; it uses none of
-  routes 3-5 by itself.
+  routes 3-6 by itself.
 - No route sends your whole Figma file. Conversion sends a render of the selected region;
   headless export reads the selected template's nodes.
 
