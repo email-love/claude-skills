@@ -3,6 +3,18 @@
 User-visible changes to the Email Love Claude skills, newest first, by skill. Versions are
 independent per skill. Every release attaches all five `.skill` bundles.
 
+## Repo: Email Love plugin 1.10.5 (2026-12-29)
+
+Email Love has a new listing in Claude's directory, built from the `claude-directory` branch. It has
+the Email Love connector and three skills: figma-builder, template-repair and figma-quality-gates.
+This marketplace keeps all five skills, with the same connector.
+
+- The skills on this branch are unchanged.
+- New listing description, and README files that say which version has what and how to add each one.
+- SECURITY.md and the plugin README now describe the included connector in full: library search,
+  Email Love Builder, and Figma rendering.
+- The plugin README no longer mentions two Python scripts. They left the plugin in an earlier release.
+
 ## Repo: Email Love plugin 1.10.4 (2026-12-21)
 
 The Claude directory refused 1.10.3 because the plugin held 620 KiB of text and accepts at most
